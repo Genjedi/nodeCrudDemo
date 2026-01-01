@@ -25,18 +25,16 @@ exports.createUser = async (req, res) => {
         { expiresIn: process.env.JWT_EXPIRES_IN || '1h'}
     );
 
-      res.status(201).send({
-        message: "User added successfully!",
-        token,
-        body: {
-        user: {user_name}
-        },
-    });
-}
-catch (err){
-    console.error(err);
-    res.status(500).json({message:'Server error'});
-}
+        res.status(201).send({
+            message: "User added successfully!",
+            token,
+            user: { id: user.id, user_name: user.name }
+        });
+    }
+    catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'Server error' });
+    }
 };
 
 exports.login = async (req, res) => {
